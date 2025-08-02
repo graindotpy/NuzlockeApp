@@ -16,20 +16,57 @@ export interface PokemonData {
 }
 
 export const pokemonGames = [
-  { id: 'firered', name: 'Pokémon Fire Red' },
-  { id: 'leafgreen', name: 'Pokémon Leaf Green' },
-  { id: 'ruby', name: 'Pokémon Ruby' },
-  { id: 'sapphire', name: 'Pokémon Sapphire' },
-  { id: 'emerald', name: 'Pokémon Emerald' },
-  { id: 'diamond', name: 'Pokémon Diamond' },
-  { id: 'pearl', name: 'Pokémon Pearl' },
-  { id: 'platinum', name: 'Pokémon Platinum' },
-  { id: 'heartgold', name: 'Pokémon HeartGold' },
-  { id: 'soulsilver', name: 'Pokémon SoulSilver' },
-  { id: 'black', name: 'Pokémon Black' },
-  { id: 'white', name: 'Pokémon White' },
-  { id: 'black2', name: 'Pokémon Black 2' },
-  { id: 'white2', name: 'Pokémon White 2' },
+  // Generation I
+  { id: 'red', name: 'Red' },
+  { id: 'blue', name: 'Blue' },
+  { id: 'yel', name: 'Yellow' },
+  
+  // Generation II
+  { id: 'gold', name: 'Gold' },
+  { id: 'silv', name: 'Silver' },
+  { id: 'crys', name: 'Crystal' },
+  
+  // Generation III
+  { id: 'ruby', name: 'Ruby' },
+  { id: 'saph', name: 'Sapphire' },
+  { id: 'em', name: 'Emerald' },
+  { id: 'fr', name: 'Fire Red' },
+  { id: 'lg', name: 'Leaf Green' },
+  
+  // Generation IV
+  { id: 'd', name: 'Diamond' },
+  { id: 'p', name: 'Pearl' },
+  { id: 'pt', name: 'Platinum' },
+  { id: 'hg', name: 'Heart Gold' },
+  { id: 'ss', name: 'Soul Silver' },
+  
+  // Generation V
+  { id: 'bl', name: 'Black' },
+  { id: 'wh', name: 'White' },
+  { id: 'bl2', name: 'Black 2' },
+  { id: 'wh2', name: 'White 2' },
+  
+  // Generation VI
+  { id: 'x', name: 'X' },
+  { id: 'y', name: 'Y' },
+  { id: 'or', name: 'Omega Ruby' },
+  { id: 'as', name: 'Alpha Sapphire' },
+  
+  // Generation VII
+  { id: 'sun', name: 'Sun' },
+  { id: 'moon', name: 'Moon' },
+  { id: 'usun', name: 'Ultra Sun' },
+  { id: 'umoon', name: 'Ultra Moon' },
+  
+  // Generation VIII
+  { id: 'sw', name: 'Sword' },
+  { id: 'sh', name: 'Shield' },
+  { id: 'bd', name: 'Brilliant Diamond' },
+  { id: 'sp', name: 'Shining Pearl' },
+  
+  // Generation IX
+  { id: 'sc', name: 'Scarlet' },
+  { id: 'vi', name: 'Violet' },
 ];
 
 export const nuzlockeRules = [

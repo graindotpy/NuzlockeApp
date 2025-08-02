@@ -43,205 +43,215 @@ export interface GameData {
   }[];
 }
 
+// New interfaces for the JSON data structure
+export interface GameInfo {
+  pid: string;
+  lid?: string;
+  title: string;
+  gen: string;
+  supported: boolean;
+  region: string;
+}
+
+export interface RouteEncounter {
+  type: 'route' | 'gym';
+  name: string;
+  encounters?: string[];
+  value?: string;
+  group?: string;
+  boss?: string;
+}
+
+export interface RawGameData {
+  [gameId: string]: GameInfo;
+}
+
+export interface RawRouteData {
+  [gameId: string]: RouteEncounter[];
+}
+
 class PokemonService {
   private pokemonCache: Map<number, PokemonData> = new Map();
   private gameData: Map<string, GameData> = new Map();
+  private rawGameData: RawGameData = {};
+  private rawRouteData: RawRouteData = {};
+  private dataLoaded: boolean = false;
 
   constructor() {
-    this.initializeGameData();
+    this.loadGameData();
   }
 
-  private initializeGameData() {
-    // Black 2 game data
-    this.gameData.set('black2', {
-      name: 'Pokémon Black 2',
-      locations: [
-        {
-          name: 'Route 19',
-          encounters: [
-            { pokemon: 'patrat', level: 2, rarity: 'common' },
-            { pokemon: 'purrloin', level: 2, rarity: 'common' }
-          ]
-        },
-        {
-          name: 'Floccesy Ranch', 
-          encounters: [
-            { pokemon: 'psyduck', level: 5, rarity: 'common' },
-            { pokemon: 'mareep', level: 5, rarity: 'uncommon' },
-            { pokemon: 'azurill', level: 5, rarity: 'rare' }
-          ]
-        },
-        {
-          name: 'Route 20',
-          encounters: [
-            { pokemon: 'sunkern', level: 5, rarity: 'common' },
-            { pokemon: 'pidove', level: 5, rarity: 'common' }
-          ]
-        },
-        {
-          name: 'Virbank Complex',
-          encounters: [
-            { pokemon: 'koffing', level: 10, rarity: 'common' },
-            { pokemon: 'magnemite', level: 10, rarity: 'uncommon' },
-            { pokemon: 'growlithe', level: 10, rarity: 'rare' }
-          ]
-        },
-        {
-          name: 'Route 6',
-          encounters: [
-            { pokemon: 'shelmet', level: 15, rarity: 'common' },
-            { pokemon: 'karrablast', level: 15, rarity: 'common' },
-            { pokemon: 'deerling', level: 15, rarity: 'uncommon' }
-          ]
-        },
-        {
-          name: 'Mistralton Cave',
-          encounters: [
-            { pokemon: 'boldore', level: 22, rarity: 'common' },
-            { pokemon: 'woobat', level: 22, rarity: 'common' },
-            { pokemon: 'aron', level: 22, rarity: 'uncommon' },
-            { pokemon: 'lairon', level: 25, rarity: 'rare' }
-          ]
-        },
-        {
-          name: 'Chargestone Cave',
-          encounters: [
-            { pokemon: 'joltik', level: 24, rarity: 'common' },
-            { pokemon: 'ferroseed', level: 24, rarity: 'common' },
-            { pokemon: 'klink', level: 24, rarity: 'uncommon' }
-          ]
-        },
-        {
-          name: 'Route 7',
-          encounters: [
-            { pokemon: 'cubchoo', level: 32, rarity: 'common' },
-            { pokemon: 'snover', level: 32, rarity: 'uncommon' }
-          ]
-        },
-        {
-          name: 'Celestial Tower',
-          encounters: [
-            { pokemon: 'golbat', level: 34, rarity: 'common' },
-            { pokemon: 'haunter', level: 34, rarity: 'uncommon' },
-            { pokemon: 'misdreavus', level: 34, rarity: 'rare' }
-          ]
-        },
-        {
-          name: 'Reversal Mountain',
-          encounters: [
-            { pokemon: 'skarmory', level: 35, rarity: 'common' },
-            { pokemon: 'numel', level: 35, rarity: 'uncommon' },
-            { pokemon: 'spoink', level: 35, rarity: 'rare' }
-          ]
-        },
-        {
-          name: 'Strange House',
-          encounters: [
-            { pokemon: 'haunter', level: 36, rarity: 'common' },
-            { pokemon: 'golbat', level: 36, rarity: 'common' },
-            { pokemon: 'misdreavus', level: 36, rarity: 'uncommon' }
-          ]
-        },
-        {
-          name: 'Undella Town',
-          encounters: [
-            { pokemon: 'frillish', level: 35, rarity: 'common' },
-            { pokemon: 'jellicent', level: 40, rarity: 'rare' }
-          ]
-        },
-        {
-          name: 'Undella Bay',
-          encounters: [
-            { pokemon: 'mantyke', level: 35, rarity: 'uncommon' },
-            { pokemon: 'remoraid', level: 35, rarity: 'common' },
-            { pokemon: 'octillery', level: 40, rarity: 'rare' }
-          ]
-        },
-        {
-          name: 'Route 13',
-          encounters: [
-            { pokemon: 'tangela', level: 45, rarity: 'common' },
-            { pokemon: 'pelipper', level: 45, rarity: 'uncommon' }
-          ]
-        }
-      ],
-      bosses: [
-        {
-          name: 'Cheren',
-          type: 'gym',
-          specialty: 'Normal',
-          levelCap: 15,
-          insertAfterLocation: 'Floccesy Ranch',
-          team: [
-            { pokemon: 'Patrat', level: 11, moves: ['Tackle', 'Leer', 'Bite'] },
-            { pokemon: 'Lillipup', level: 13, moves: ['Tackle', 'Leer', 'Bite', 'Retaliate'] }
-          ]
-        },
-        {
-          name: 'Roxie',
-          type: 'gym',
-          specialty: 'Poison',
-          levelCap: 20,
-          insertAfterLocation: 'Virbank Complex',
-          team: [
-            { pokemon: 'Koffing', level: 16, moves: ['Assurance', 'Clear Smog', 'Poison Gas', 'Tackle'] },
-            { pokemon: 'Whirlipede', level: 18, moves: ['Venoshock', 'Poison Tail', 'Screech', 'Rollout'] }
-          ]
-        },
-        {
-          name: 'Burgh',
-          type: 'gym',
-          specialty: 'Bug',
-          levelCap: 25,
-          insertAfterLocation: 'Route 6',
-          team: [
-            { pokemon: 'Swadloon', level: 22, moves: ['Protect', 'Bug Bite', 'Razor Leaf', 'Struggle Bug'] },
-            { pokemon: 'Dwebble', level: 22, moves: ['Smack Down', 'Bug Bite', 'Rock Polish', 'Struggle Bug'] },
-            { pokemon: 'Leavanny', level: 24, moves: ['Razor Leaf', 'Bug Bite', 'Protect', 'Struggle Bug'] }
-          ]
-        },
-        {
-          name: 'Skyla',
-          type: 'gym',
-          specialty: 'Flying',
-          levelCap: 39,
-          insertAfterLocation: 'Mistralton Cave',
-          team: [
-            { pokemon: 'Swoobat', level: 37, moves: ['Acrobatics', 'Psychic', 'Energy Ball', 'U-turn'] },
-            { pokemon: 'Skarmory', level: 37, moves: ['Steel Wing', 'Air Slash', 'Spikes', 'Metal Sound'] },
-            { pokemon: 'Swanna', level: 39, moves: ['Air Slash', 'BubbleBeam', 'Roost', 'Hurricane'] }
-          ]
-        },
-        {
-          name: 'Hugh',
-          type: 'rival',
-          specialty: 'Mixed',
-          levelCap: 45,
-          insertAfterLocation: 'Undella Town',
-          team: [
-            { pokemon: 'Unfezant', level: 43, moves: ['Air Slash', 'Quick Attack', 'Facade', 'U-turn'] },
-            { pokemon: 'Bouffalant', level: 43, moves: ['Head Charge', 'Wild Charge', 'Stone Edge', 'Earthquake'] },
-            { pokemon: 'Simisage', level: 45, moves: ['Seed Bomb', 'Crunch', 'Acrobatics', 'Rock Slide'] }
-          ]
-        }
-      ]
-    });
+  private async loadGameData() {
+    try {
+      // Load games data
+      const fs = await import('fs');
+      const path = await import('path');
+      
+      const gamesPath = path.join(process.cwd(), 'attached_assets', 'games_1754148251920.json');
+      const routesPath = path.join(process.cwd(), 'attached_assets', 'routes_1754148251920.json');
+      
+      const gamesData = JSON.parse(fs.readFileSync(gamesPath, 'utf8'));
+      const routesData = JSON.parse(fs.readFileSync(routesPath, 'utf8'));
+      
+      this.rawGameData = gamesData;
+      this.rawRouteData = routesData;
+      
+      this.processGameData();
+      this.dataLoaded = true;
+    } catch (error) {
+      console.error('Failed to load game data:', error);
+      this.initializeFallbackData();
+    }
+  }
 
-    // White 2 game data (same locations as Black 2)
-    this.gameData.set('white2', {
-      name: 'Pokémon White 2',
-      locations: this.gameData.get('black2')!.locations,
-      bosses: this.gameData.get('black2')!.bosses
-    });
+  private processGameData() {
+    // Filter out romhacks and unsupported games
+    const validGames = Object.entries(this.rawGameData)
+      .filter(([_, gameInfo]) => 
+        gameInfo.gen !== 'romhack' && 
+        gameInfo.supported && 
+        this.rawRouteData[gameInfo.pid]
+      );
 
-    // Fire Red game data
+    for (const [gameId, gameInfo] of validGames) {
+      const routeData = this.rawRouteData[gameId];
+      if (!routeData) continue;
+
+      const locations: GameLocation[] = [];
+      const bosses: any[] = [];
+      let lastLocation: string | undefined;
+
+      for (const route of routeData) {
+        if (route.type === 'route' && route.encounters) {
+          // Convert encounters to the expected format with levels and rarity
+          const encounters: LocationEncounter[] = route.encounters.map((pokemon, index) => ({
+            pokemon: pokemon.toLowerCase(),
+            level: this.calculateEncounterLevel(route.name, index),
+            rarity: this.calculateRarity(index, route.encounters!.length)
+          }));
+
+          locations.push({
+            name: route.name,
+            encounters
+          });
+          lastLocation = route.name;
+        } else if (route.type === 'gym' && route.boss) {
+          // Add gym leader as boss
+          bosses.push({
+            name: route.boss,
+            type: 'gym',
+            specialty: this.getGymSpecialty(route.boss),
+            levelCap: this.calculateGymLevelCap(route.value),
+            insertAfterLocation: lastLocation,
+            team: this.generateGymTeam(route.boss, route.value)
+          });
+        }
+      }
+
+      this.gameData.set(gameId, {
+        name: gameInfo.title,
+        locations,
+        bosses
+      });
+    }
+  }
+
+  private calculateEncounterLevel(routeName: string, index: number): number {
+    // Basic level calculation based on route progression
+    const routeNumber = this.extractRouteNumber(routeName);
+    const baseLevel = Math.max(2, Math.floor(routeNumber / 10) * 5 + 2);
+    return Math.min(50, baseLevel + (index % 3)); // Add some variety
+  }
+
+  private extractRouteNumber(routeName: string): number {
+    const match = routeName.match(/(\d+)/);
+    if (match) return parseInt(match[1]);
+    
+    // Handle special locations with estimated progression
+    const specialLocations: { [key: string]: number } = {
+      'starter': 1,
+      'petalburg woods': 15,
+      'granite cave': 25,
+      'meteor falls': 35,
+      'victory road': 45,
+      'elite four': 50
+    };
+    
+    const normalized = routeName.toLowerCase();
+    for (const [location, level] of Object.entries(specialLocations)) {
+      if (normalized.includes(location)) return level;
+    }
+    
+    return 10; // Default
+  }
+
+  private calculateRarity(index: number, total: number): 'common' | 'uncommon' | 'rare' {
+    const ratio = index / total;
+    if (ratio < 0.6) return 'common';
+    if (ratio < 0.85) return 'uncommon';
+    return 'rare';
+  }
+
+  private getGymSpecialty(gymLeader: string): string {
+    const specialties: { [key: string]: string } = {
+      'roxanne': 'Rock',
+      'brawly': 'Fighting',
+      'wattson': 'Electric',
+      'flannery': 'Fire',
+      'norman': 'Normal',
+      'winona': 'Flying',
+      'tate & liza': 'Psychic',
+      'juan': 'Water',
+      'brock': 'Rock',
+      'misty': 'Water',
+      'lt. surge': 'Electric',
+      'erika': 'Grass',
+      'sabrina': 'Psychic',
+      'roark': 'Rock',
+      'gardenia': 'Grass',
+      'fantina': 'Ghost',
+      'maylene': 'Fighting',
+      'wake': 'Water',
+      'byron': 'Steel',
+      'candice': 'Ice',
+      'volkner': 'Electric',
+      'cheren': 'Normal',
+      'roxie': 'Poison',
+      'burgh': 'Bug',
+      'elesa': 'Electric',
+      'clay': 'Ground',
+      'skyla': 'Flying',
+      'drayden': 'Dragon',
+      'marlon': 'Water'
+    };
+    return specialties[gymLeader.toLowerCase()] || 'Normal';
+  }
+
+  private calculateGymLevelCap(gymValue?: string): number {
+    if (!gymValue) return 20;
+    const gymNumber = parseInt(gymValue);
+    return Math.min(60, 10 + gymNumber * 5); // Progressive level caps
+  }
+
+  private generateGymTeam(gymLeader: string, gymValue?: string): any[] {
+    // Generate a basic team for the gym leader
+    const teamSize = gymValue ? Math.min(4, 1 + parseInt(gymValue)) : 2;
+    const baseLevel = this.calculateGymLevelCap(gymValue) - 5;
+    
+    return Array.from({ length: teamSize }, (_, i) => ({
+      pokemon: `${gymLeader.toLowerCase()}-pokemon-${i + 1}`,
+      level: baseLevel + i,
+      moves: ['tackle', 'leer']
+    }));
+  }
+
+  private initializeFallbackData() {
+    // Fallback data for when JSON files are not available
     this.gameData.set('firered', {
       name: 'Pokémon Fire Red',
       locations: [
         { name: 'Route 1', encounters: [{ pokemon: 'pidgey', level: 3, rarity: 'common' }, { pokemon: 'rattata', level: 3, rarity: 'common' }] },
-        { name: 'Viridian Forest', encounters: [{ pokemon: 'caterpie', level: 4, rarity: 'common' }, { pokemon: 'weedle', level: 4, rarity: 'common' }, { pokemon: 'pikachu', level: 5, rarity: 'rare' }] },
-        { name: 'Route 3', encounters: [{ pokemon: 'pidgey', level: 6, rarity: 'common' }, { pokemon: 'spearow', level: 6, rarity: 'common' }] },
-        { name: 'Mt. Moon', encounters: [{ pokemon: 'zubat', level: 8, rarity: 'common' }, { pokemon: 'geodude', level: 8, rarity: 'common' }, { pokemon: 'clefairy', level: 8, rarity: 'rare' }] }
+        { name: 'Viridian Forest', encounters: [{ pokemon: 'caterpie', level: 4, rarity: 'common' }, { pokemon: 'weedle', level: 4, rarity: 'common' }, { pokemon: 'pikachu', level: 5, rarity: 'rare' }] }
       ],
       bosses: [
         {
@@ -253,154 +263,8 @@ class PokemonService {
             { pokemon: 'Geodude', level: 12, moves: ['Tackle', 'Defense Curl'] },
             { pokemon: 'Onix', level: 14, moves: ['Tackle', 'Screech', 'Bind', 'Rock Throw'] }
           ]
-        },
-        {
-          name: 'Misty',
-          type: 'gym',
-          specialty: 'Water',
-          levelCap: 25,
-          team: [
-            { pokemon: 'Staryu', level: 18, moves: ['Tackle', 'Harden', 'Water Gun'] },
-            { pokemon: 'Starmie', level: 21, moves: ['Tackle', 'Harden', 'Water Gun', 'BubbleBeam'] }
-          ]
-        },
-        {
-          name: 'Lt. Surge',
-          type: 'gym',
-          specialty: 'Electric',
-          levelCap: 35,
-          team: [
-            { pokemon: 'Voltorb', level: 21, moves: ['Tackle', 'Screech', 'SonicBoom', 'Self-Destruct'] },
-            { pokemon: 'Pikachu', level: 18, moves: ['Thunder Wave', 'Quick Attack', 'Double Team', 'Slam'] },
-            { pokemon: 'Raichu', level: 24, moves: ['Thunder Wave', 'Quick Attack', 'Double Team', 'Thunder'] }
-          ]
-        },
-        {
-          name: 'Erika',
-          type: 'gym',
-          specialty: 'Grass',
-          levelCap: 45,
-          team: [
-            { pokemon: 'Victreebel', level: 29, moves: ['Stun Spore', 'Acid', 'PoisonPowder', 'Razor Leaf'] },
-            { pokemon: 'Tangela', level: 24, moves: ['Constrict', 'Bind', 'Absorb', 'PoisonPowder'] },
-            { pokemon: 'Vileplume', level: 29, moves: ['Sleep Powder', 'Acid', 'PoisonPowder', 'Petal Dance'] }
-          ]
-        },
-        {
-          name: 'Sabrina',
-          type: 'gym',
-          specialty: 'Psychic',
-          levelCap: 50,
-          team: [
-            { pokemon: 'Kadabra', level: 38, moves: ['Psybeam', 'Reflect', 'Future Sight', 'Calm Mind'] },
-            { pokemon: 'Mr. Mime', level: 37, moves: ['Barrier', 'Psybeam', 'Baton Pass', 'Calm Mind'] },
-            { pokemon: 'Venomoth', level: 38, moves: ['Psybeam', 'Gust', 'Supersonic', 'Leech Life'] },
-            { pokemon: 'Alakazam', level: 43, moves: ['Psybeam', 'Recover', 'Future Sight', 'Calm Mind'] }
-          ]
         }
       ]
-    });
-
-    // Leaf Green game data (same as Fire Red)
-    this.gameData.set('leafgreen', {
-      name: 'Pokémon Leaf Green',
-      locations: this.gameData.get('firered')!.locations,
-      bosses: this.gameData.get('firered')!.bosses
-    });
-
-    // Diamond game data
-    this.gameData.set('diamond', {
-      name: 'Pokémon Diamond',
-      locations: [
-        { name: 'Route 201', encounters: [{ pokemon: 'starly', level: 3, rarity: 'common' }, { pokemon: 'bidoof', level: 3, rarity: 'common' }] },
-        { name: 'Route 202', encounters: [{ pokemon: 'starly', level: 4, rarity: 'common' }, { pokemon: 'bidoof', level: 4, rarity: 'common' }] },
-        { name: 'Route 203', encounters: [{ pokemon: 'zubat', level: 5, rarity: 'common' }, { pokemon: 'abra', level: 5, rarity: 'uncommon' }] },
-        { name: 'Eterna Forest', encounters: [{ pokemon: 'budew', level: 10, rarity: 'common' }, { pokemon: 'buneary', level: 10, rarity: 'uncommon' }] }
-      ],
-      bosses: [
-        {
-          name: 'Roark',
-          type: 'gym',
-          specialty: 'Rock',
-          levelCap: 15,
-          team: [
-            { pokemon: 'Geodude', level: 12, moves: ['Tackle', 'Defense Curl', 'Rock Throw'] },
-            { pokemon: 'Onix', level: 12, moves: ['Tackle', 'Screech', 'Rock Throw'] },
-            { pokemon: 'Cranidos', level: 14, moves: ['Headbutt', 'Leer', 'Focus Energy'] }
-          ]
-        },
-        {
-          name: 'Gardenia',
-          type: 'gym',
-          specialty: 'Grass',
-          levelCap: 25,
-          team: [
-            { pokemon: 'Cherrim', level: 19, moves: ['Tackle', 'Leech Seed', 'Safeguard'] },
-            { pokemon: 'Turtwig', level: 19, moves: ['Razor Leaf', 'Reflect', 'Safeguard'] },
-            { pokemon: 'Roserade', level: 22, moves: ['Magical Leaf', 'Grass Knot', 'Poison Sting'] }
-          ]
-        }
-      ]
-    });
-
-    // Pearl game data (same locations as Diamond)
-    this.gameData.set('pearl', {
-      name: 'Pokémon Pearl',
-      locations: this.gameData.get('diamond')!.locations,
-      bosses: this.gameData.get('diamond')!.bosses
-    });
-
-    // Platinum game data
-    this.gameData.set('platinum', {
-      name: 'Pokémon Platinum',
-      locations: [
-        { name: 'Route 201', encounters: [{ pokemon: 'starly', level: 3, rarity: 'common' }, { pokemon: 'bidoof', level: 3, rarity: 'common' }] },
-        { name: 'Route 202', encounters: [{ pokemon: 'starly', level: 4, rarity: 'common' }, { pokemon: 'bidoof', level: 4, rarity: 'common' }] },
-        { name: 'Route 203', encounters: [{ pokemon: 'zubat', level: 5, rarity: 'common' }, { pokemon: 'abra', level: 5, rarity: 'uncommon' }] },
-        { name: 'Eterna Forest', encounters: [{ pokemon: 'budew', level: 10, rarity: 'common' }, { pokemon: 'buneary', level: 10, rarity: 'uncommon' }] }
-      ],
-      bosses: this.gameData.get('diamond')!.bosses
-    });
-
-    // HeartGold game data
-    this.gameData.set('heartgold', {
-      name: 'Pokémon HeartGold',
-      locations: [
-        { name: 'Route 29', encounters: [{ pokemon: 'pidgey', level: 3, rarity: 'common' }, { pokemon: 'sentret', level: 3, rarity: 'common' }] },
-        { name: 'Route 30', encounters: [{ pokemon: 'ledyba', level: 4, rarity: 'common' }, { pokemon: 'caterpie', level: 4, rarity: 'common' }] },
-        { name: 'Route 31', encounters: [{ pokemon: 'bellsprout', level: 5, rarity: 'common' }, { pokemon: 'gastly', level: 5, rarity: 'uncommon' }] },
-        { name: 'Sprout Tower', encounters: [{ pokemon: 'rattata', level: 6, rarity: 'common' }, { pokemon: 'gastly', level: 6, rarity: 'uncommon' }] }
-      ],
-      bosses: [
-        {
-          name: 'Falkner',
-          type: 'gym',
-          specialty: 'Flying',
-          levelCap: 15,
-          team: [
-            { pokemon: 'Pidgey', level: 7, moves: ['Tackle', 'Sand Attack'] },
-            { pokemon: 'Pidgeotto', level: 9, moves: ['Tackle', 'Sand Attack', 'Gust', 'Roost'] }
-          ]
-        },
-        {
-          name: 'Bugsy',
-          type: 'gym',
-          specialty: 'Bug',
-          levelCap: 20,
-          team: [
-            { pokemon: 'Scyther', level: 17, moves: ['Quick Attack', 'Leer', 'Focus Energy', 'Pursuit'] },
-            { pokemon: 'Kakuna', level: 15, moves: ['Harden', 'Poison Sting', 'String Shot'] },
-            { pokemon: 'Beedrill', level: 15, moves: ['Fury Attack', 'Rage', 'Pursuit', 'Focus Energy'] }
-          ]
-        }
-      ]
-    });
-
-    // SoulSilver game data (same locations as HeartGold)
-    this.gameData.set('soulsilver', {
-      name: 'Pokémon SoulSilver',
-      locations: this.gameData.get('heartgold')!.locations,
-      bosses: this.gameData.get('heartgold')!.bosses
     });
   }
 
@@ -455,11 +319,28 @@ class PokemonService {
   }
 
   getGameData(game: string): GameData | null {
+    // Wait for data to load if not loaded yet
+    if (!this.dataLoaded && this.gameData.size === 0) {
+      return null;
+    }
     return this.gameData.get(game.toLowerCase()) || null;
   }
 
   getAllGames(): string[] {
     return Array.from(this.gameData.keys());
+  }
+
+  getAvailableGames(): { id: string; name: string; region: string }[] {
+    return Array.from(this.gameData.entries()).map(([id, data]) => ({
+      id,
+      name: data.name,
+      region: this.getGameRegion(id)
+    }));
+  }
+
+  private getGameRegion(gameId: string): string {
+    const gameInfo = Object.values(this.rawGameData).find(game => game.pid === gameId);
+    return gameInfo?.region || 'unknown';
   }
 
   getLocationsByGame(game: string): string[] {
