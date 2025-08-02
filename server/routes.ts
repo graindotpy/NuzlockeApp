@@ -203,12 +203,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get("/api/games/:game/locations-data", async (req, res) => {
+    try {
+      const locations = pokemonService.getGameLocations(req.params.game);
+      res.json(locations);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch location data" });
+    }
+  });
+
+  app.get("/api/games/:game/locations/:location/encounters", async (req, res) => {
+    try {
+      const encounters = pokemonService.getLocationEncounters(req.params.game, req.params.location);
+      res.json(encounters);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch location encounters" });
+    }
+  });
+
   app.get("/api/games/:game/bosses", async (req, res) => {
     try {
       const bosses = pokemonService.getBossesByGame(req.params.game);
       res.json(bosses);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch bosses" });
+    }
+  });
+
+  app.get("/api/games/:game/structure", async (req, res) => {
+    try {
+      const gameData = pokemonService.getGameData(req.params.game);
+      if (!gameData) {
+        return res.status(404).json({ error: 'Game not found' });
+      }
+      
+      // Create a structure that interleaves locations and bosses
+      const structure: any[] = [];
+      const bossesByLocation = new Map<string, any[]>();
+      
+      // Group bosses by their insertAfterLocation
+      gameData.bosses.forEach((boss: any) => {
+        if (boss.insertAfterLocation) {
+          if (!bossesByLocation.has(boss.insertAfterLocation)) {
+            bossesByLocation.set(boss.insertAfterLocation, []);
+          }
+          bossesByLocation.get(boss.insertAfterLocation)!.push(boss);
+        }
+      });
+      
+      // Add locations and intersperse bosses
+      gameData.locations.forEach((location: any) => {
+        structure.push({ type: 'location', data: location });
+        
+        // Add any bosses that come after this location
+        const bossesAfter = bossesByLocation.get(location.name);
+        if (bossesAfter) {
+          bossesAfter.forEach((boss: any) => {
+            structure.push({ type: 'boss', data: boss });
+          });
+        }
+      });
+      
+      res.json(structure);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch game structure" });
     }
   });
 

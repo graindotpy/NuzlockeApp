@@ -15,14 +15,26 @@ export interface PokemonData {
   moves: string[];
 }
 
+export interface LocationEncounter {
+  pokemon: string;
+  level: number;
+  rarity: 'common' | 'uncommon' | 'rare';
+}
+
+export interface GameLocation {
+  name: string;
+  encounters: LocationEncounter[];
+}
+
 export interface GameData {
   name: string;
-  locations: string[];
+  locations: GameLocation[];
   bosses: {
     name: string;
     type: string;
     specialty: string;
     levelCap: number;
+    insertAfterLocation?: string;
     team: {
       pokemon: string;
       level: number;
@@ -44,18 +56,114 @@ class PokemonService {
     this.gameData.set('black2', {
       name: 'Pokémon Black 2',
       locations: [
-        'Aspertia City', 'Route 19', 'Floccesy Town', 'Route 20', 'Floccesy Ranch',
-        'Virbank City', 'Virbank Complex', 'Route 21', 'Route 22', 'Route 23',
-        'Castelia City', 'Castelia Sewers', 'Route 4', 'Desert Resort', 'Relic Castle',
-        'Route 5', 'Route 16', 'Lostlorn Forest', 'Nimbasa City', 'Route 6',
-        'Chargestone Cave', 'Mistralton City', 'Route 7', 'Route 13', 'Lacunosa Town',
-        'Route 12', 'Village Bridge', 'Route 11', 'Route 9', 'Opelucid City',
-        'Route 8', 'Icirrus City', 'Dragonspiral Tower', 'Route 3', 'Striaton City',
-        'Nacrene City', 'Pinwheel Forest', 'Route 2', 'Route 1', 'Accumula Town',
-        'Route 17', 'Route 18', 'P2 Laboratory', 'Route 14', 'Undella Town',
-        'Route 15', 'Marvelous Bridge', 'Route 10', 'Victory Road', 'Pokemon League',
-        'Giant Chasm', 'Humilau City', 'Seaside Cave', 'Plasma Frigate', 'Route 24',
-        'Reversal Mountain', 'Strange House', 'Nature Preserve'
+        {
+          name: 'Route 19',
+          encounters: [
+            { pokemon: 'patrat', level: 2, rarity: 'common' },
+            { pokemon: 'purrloin', level: 2, rarity: 'common' }
+          ]
+        },
+        {
+          name: 'Floccesy Ranch', 
+          encounters: [
+            { pokemon: 'psyduck', level: 5, rarity: 'common' },
+            { pokemon: 'mareep', level: 5, rarity: 'uncommon' },
+            { pokemon: 'azurill', level: 5, rarity: 'rare' }
+          ]
+        },
+        {
+          name: 'Route 20',
+          encounters: [
+            { pokemon: 'sunkern', level: 5, rarity: 'common' },
+            { pokemon: 'pidove', level: 5, rarity: 'common' }
+          ]
+        },
+        {
+          name: 'Virbank Complex',
+          encounters: [
+            { pokemon: 'koffing', level: 10, rarity: 'common' },
+            { pokemon: 'magnemite', level: 10, rarity: 'uncommon' },
+            { pokemon: 'growlithe', level: 10, rarity: 'rare' }
+          ]
+        },
+        {
+          name: 'Route 6',
+          encounters: [
+            { pokemon: 'shelmet', level: 15, rarity: 'common' },
+            { pokemon: 'karrablast', level: 15, rarity: 'common' },
+            { pokemon: 'deerling', level: 15, rarity: 'uncommon' }
+          ]
+        },
+        {
+          name: 'Mistralton Cave',
+          encounters: [
+            { pokemon: 'boldore', level: 22, rarity: 'common' },
+            { pokemon: 'woobat', level: 22, rarity: 'common' },
+            { pokemon: 'aron', level: 22, rarity: 'uncommon' },
+            { pokemon: 'lairon', level: 25, rarity: 'rare' }
+          ]
+        },
+        {
+          name: 'Chargestone Cave',
+          encounters: [
+            { pokemon: 'joltik', level: 24, rarity: 'common' },
+            { pokemon: 'ferroseed', level: 24, rarity: 'common' },
+            { pokemon: 'klink', level: 24, rarity: 'uncommon' }
+          ]
+        },
+        {
+          name: 'Route 7',
+          encounters: [
+            { pokemon: 'cubchoo', level: 32, rarity: 'common' },
+            { pokemon: 'snover', level: 32, rarity: 'uncommon' }
+          ]
+        },
+        {
+          name: 'Celestial Tower',
+          encounters: [
+            { pokemon: 'golbat', level: 34, rarity: 'common' },
+            { pokemon: 'haunter', level: 34, rarity: 'uncommon' },
+            { pokemon: 'misdreavus', level: 34, rarity: 'rare' }
+          ]
+        },
+        {
+          name: 'Reversal Mountain',
+          encounters: [
+            { pokemon: 'skarmory', level: 35, rarity: 'common' },
+            { pokemon: 'numel', level: 35, rarity: 'uncommon' },
+            { pokemon: 'spoink', level: 35, rarity: 'rare' }
+          ]
+        },
+        {
+          name: 'Strange House',
+          encounters: [
+            { pokemon: 'haunter', level: 36, rarity: 'common' },
+            { pokemon: 'golbat', level: 36, rarity: 'common' },
+            { pokemon: 'misdreavus', level: 36, rarity: 'uncommon' }
+          ]
+        },
+        {
+          name: 'Undella Town',
+          encounters: [
+            { pokemon: 'frillish', level: 35, rarity: 'common' },
+            { pokemon: 'jellicent', level: 40, rarity: 'rare' }
+          ]
+        },
+        {
+          name: 'Undella Bay',
+          encounters: [
+            { pokemon: 'mantyke', level: 35, rarity: 'uncommon' },
+            { pokemon: 'remoraid', level: 35, rarity: 'common' },
+            { pokemon: 'octillery', level: 40, rarity: 'rare' }
+          ]
+        },
+        {
+          name: 'Route 13',
+          encounters: [
+            { pokemon: 'tangela', level: 45, rarity: 'common' },
+            { pokemon: 'pelipper', level: 45, rarity: 'uncommon' }
+          ]
+        }
       ],
       bosses: [
         {
@@ -63,6 +171,7 @@ class PokemonService {
           type: 'gym',
           specialty: 'Normal',
           levelCap: 15,
+          insertAfterLocation: 'Floccesy Ranch',
           team: [
             { pokemon: 'Patrat', level: 11, moves: ['Tackle', 'Leer', 'Bite'] },
             { pokemon: 'Lillipup', level: 13, moves: ['Tackle', 'Leer', 'Bite', 'Retaliate'] }
@@ -73,6 +182,7 @@ class PokemonService {
           type: 'gym',
           specialty: 'Poison',
           levelCap: 20,
+          insertAfterLocation: 'Virbank Complex',
           team: [
             { pokemon: 'Koffing', level: 16, moves: ['Assurance', 'Clear Smog', 'Poison Gas', 'Tackle'] },
             { pokemon: 'Whirlipede', level: 18, moves: ['Venoshock', 'Poison Tail', 'Screech', 'Rollout'] }
@@ -83,6 +193,7 @@ class PokemonService {
           type: 'gym',
           specialty: 'Bug',
           levelCap: 25,
+          insertAfterLocation: 'Route 6',
           team: [
             { pokemon: 'Swadloon', level: 22, moves: ['Protect', 'Bug Bite', 'Razor Leaf', 'Struggle Bug'] },
             { pokemon: 'Dwebble', level: 22, moves: ['Smack Down', 'Bug Bite', 'Rock Polish', 'Struggle Bug'] },
@@ -90,25 +201,27 @@ class PokemonService {
           ]
         },
         {
-          name: 'Elesa',
+          name: 'Skyla',
           type: 'gym',
-          specialty: 'Electric',
-          levelCap: 30,
+          specialty: 'Flying',
+          levelCap: 39,
+          insertAfterLocation: 'Mistralton Cave',
           team: [
-            { pokemon: 'Emolga', level: 25, moves: ['Quick Attack', 'Spark', 'Pursuit', 'Double Team'] },
-            { pokemon: 'Flaaffy', level: 25, moves: ['Thunder Wave', 'Charge Beam', 'Take Down', 'Confuse Ray'] },
-            { pokemon: 'Zebstrika', level: 27, moves: ['Quick Attack', 'Spark', 'Flame Charge', 'Pursuit'] }
+            { pokemon: 'Swoobat', level: 37, moves: ['Acrobatics', 'Psychic', 'Energy Ball', 'U-turn'] },
+            { pokemon: 'Skarmory', level: 37, moves: ['Steel Wing', 'Air Slash', 'Spikes', 'Metal Sound'] },
+            { pokemon: 'Swanna', level: 39, moves: ['Air Slash', 'BubbleBeam', 'Roost', 'Hurricane'] }
           ]
         },
         {
-          name: 'Clay',
-          type: 'gym',
-          specialty: 'Ground',
-          levelCap: 35,
+          name: 'Hugh',
+          type: 'rival',
+          specialty: 'Mixed',
+          levelCap: 45,
+          insertAfterLocation: 'Undella Town',
           team: [
-            { pokemon: 'Krokorok', level: 29, moves: ['Torment', 'Dig', 'Crunch', 'Embargo'] },
-            { pokemon: 'Sandslash', level: 29, moves: ['Crush Claw', 'Dig', 'Rock Slide', 'Slash'] },
-            { pokemon: 'Excadrill', level: 31, moves: ['Hone Claws', 'Dig', 'Rock Slide', 'Slash'] }
+            { pokemon: 'Unfezant', level: 43, moves: ['Air Slash', 'Quick Attack', 'Facade', 'U-turn'] },
+            { pokemon: 'Bouffalant', level: 43, moves: ['Head Charge', 'Wild Charge', 'Stone Edge', 'Earthquake'] },
+            { pokemon: 'Simisage', level: 45, moves: ['Seed Bomb', 'Crunch', 'Acrobatics', 'Rock Slide'] }
           ]
         }
       ]
@@ -125,13 +238,10 @@ class PokemonService {
     this.gameData.set('firered', {
       name: 'Pokémon Fire Red',
       locations: [
-        'Pallet Town', 'Route 1', 'Viridian City', 'Route 22', 'Route 2', 'Viridian Forest',
-        'Pewter City', 'Route 3', 'Mt. Moon', 'Route 4', 'Cerulean City', 'Route 24',
-        'Route 25', 'Route 5', 'Route 6', 'Vermilion City', 'Route 11', 'Diglett\'s Cave',
-        'Route 9', 'Route 10', 'Rock Tunnel', 'Route 8', 'Route 7', 'Celadon City',
-        'Route 16', 'Route 17', 'Route 18', 'Fuchsia City', 'Safari Zone', 'Route 12',
-        'Route 13', 'Route 14', 'Route 15', 'Route 19', 'Route 20', 'Seafoam Islands',
-        'Cinnabar Island', 'Route 21', 'Route 23', 'Victory Road', 'Indigo Plateau'
+        { name: 'Route 1', encounters: [{ pokemon: 'pidgey', level: 3, rarity: 'common' }, { pokemon: 'rattata', level: 3, rarity: 'common' }] },
+        { name: 'Viridian Forest', encounters: [{ pokemon: 'caterpie', level: 4, rarity: 'common' }, { pokemon: 'weedle', level: 4, rarity: 'common' }, { pokemon: 'pikachu', level: 5, rarity: 'rare' }] },
+        { name: 'Route 3', encounters: [{ pokemon: 'pidgey', level: 6, rarity: 'common' }, { pokemon: 'spearow', level: 6, rarity: 'common' }] },
+        { name: 'Mt. Moon', encounters: [{ pokemon: 'zubat', level: 8, rarity: 'common' }, { pokemon: 'geodude', level: 8, rarity: 'common' }, { pokemon: 'clefairy', level: 8, rarity: 'rare' }] }
       ],
       bosses: [
         {
@@ -202,17 +312,10 @@ class PokemonService {
     this.gameData.set('diamond', {
       name: 'Pokémon Diamond',
       locations: [
-        'Twinleaf Town', 'Route 201', 'Lake Verity', 'Sandgem Town', 'Route 202',
-        'Jubilife City', 'Route 203', 'Oreburgh Gate', 'Oreburgh City', 'Route 207',
-        'Route 204', 'Ravaged Path', 'Floaroma Town', 'Route 205', 'Eterna Forest',
-        'Eterna City', 'Route 206', 'Route 207', 'Mt. Coronet', 'Route 208',
-        'Hearthome City', 'Route 209', 'Solaceon Town', 'Route 210', 'Route 215',
-        'Veilstone City', 'Route 214', 'Valor Lakefront', 'Route 213', 'Pastoria City',
-        'Great Marsh', 'Route 212', 'Route 211', 'Celestic Town', 'Route 216',
-        'Route 217', 'Acuity Lakefront', 'Snowpoint City', 'Route 218', 'Canalave City',
-        'Iron Island', 'Route 219', 'Route 220', 'Route 221', 'Pal Park',
-        'Route 222', 'Sunyshore City', 'Route 223', 'Victory Road', 'Pokemon League',
-        'Fight Area', 'Survival Area', 'Resort Area'
+        { name: 'Route 201', encounters: [{ pokemon: 'starly', level: 3, rarity: 'common' }, { pokemon: 'bidoof', level: 3, rarity: 'common' }] },
+        { name: 'Route 202', encounters: [{ pokemon: 'starly', level: 4, rarity: 'common' }, { pokemon: 'bidoof', level: 4, rarity: 'common' }] },
+        { name: 'Route 203', encounters: [{ pokemon: 'zubat', level: 5, rarity: 'common' }, { pokemon: 'abra', level: 5, rarity: 'uncommon' }] },
+        { name: 'Eterna Forest', encounters: [{ pokemon: 'budew', level: 10, rarity: 'common' }, { pokemon: 'buneary', level: 10, rarity: 'uncommon' }] }
       ],
       bosses: [
         {
@@ -251,18 +354,10 @@ class PokemonService {
     this.gameData.set('platinum', {
       name: 'Pokémon Platinum',
       locations: [
-        'Twinleaf Town', 'Route 201', 'Lake Verity', 'Sandgem Town', 'Route 202',
-        'Jubilife City', 'Route 203', 'Oreburgh Gate', 'Oreburgh City', 'Route 207',
-        'Route 204', 'Ravaged Path', 'Floaroma Town', 'Route 205', 'Eterna Forest',
-        'Eterna City', 'Route 206', 'Route 207', 'Mt. Coronet', 'Route 208',
-        'Hearthome City', 'Route 209', 'Solaceon Town', 'Route 210', 'Route 215',
-        'Veilstone City', 'Route 214', 'Valor Lakefront', 'Route 213', 'Pastoria City',
-        'Great Marsh', 'Route 212', 'Route 211', 'Celestic Town', 'Route 216',
-        'Route 217', 'Acuity Lakefront', 'Snowpoint City', 'Route 218', 'Canalave City',
-        'Iron Island', 'Route 219', 'Route 220', 'Route 221', 'Pal Park',
-        'Route 222', 'Sunyshore City', 'Route 223', 'Victory Road', 'Pokemon League',
-        'Stark Mountain', 'Battle Zone', 'Fight Area', 'Survival Area', 'Resort Area',
-        'Distortion World'
+        { name: 'Route 201', encounters: [{ pokemon: 'starly', level: 3, rarity: 'common' }, { pokemon: 'bidoof', level: 3, rarity: 'common' }] },
+        { name: 'Route 202', encounters: [{ pokemon: 'starly', level: 4, rarity: 'common' }, { pokemon: 'bidoof', level: 4, rarity: 'common' }] },
+        { name: 'Route 203', encounters: [{ pokemon: 'zubat', level: 5, rarity: 'common' }, { pokemon: 'abra', level: 5, rarity: 'uncommon' }] },
+        { name: 'Eterna Forest', encounters: [{ pokemon: 'budew', level: 10, rarity: 'common' }, { pokemon: 'buneary', level: 10, rarity: 'uncommon' }] }
       ],
       bosses: this.gameData.get('diamond')!.bosses
     });
@@ -271,18 +366,10 @@ class PokemonService {
     this.gameData.set('heartgold', {
       name: 'Pokémon HeartGold',
       locations: [
-        'New Bark Town', 'Route 29', 'Cherrygrove City', 'Route 30', 'Route 31',
-        'Violet City', 'Sprout Tower', 'Route 32', 'Ruins of Alph', 'Union Cave',
-        'Route 33', 'Azalea Town', 'Slowpoke Well', 'Ilex Forest', 'Route 34',
-        'Goldenrod City', 'Route 35', 'National Park', 'Route 36', 'Route 37',
-        'Ecruteak City', 'Tin Tower', 'Route 38', 'Route 39', 'Olivine City',
-        'Route 40', 'Route 41', 'Cianwood City', 'Route 42', 'Mt. Silver',
-        'Route 43', 'Lake of Rage', 'Route 44', 'Ice Path', 'Blackthorn City',
-        'Route 45', 'Route 46', 'Route 26', 'Route 27', 'Tohjo Falls',
-        'Route 28', 'Victory Road', 'Indigo Plateau', 'Kanto Region',
-        'Pallet Town', 'Route 1', 'Viridian City', 'Route 22', 'Route 2',
-        'Viridian Forest', 'Pewter City', 'Route 3', 'Mt. Moon', 'Route 4',
-        'Cerulean City', 'Route 24', 'Route 25'
+        { name: 'Route 29', encounters: [{ pokemon: 'pidgey', level: 3, rarity: 'common' }, { pokemon: 'sentret', level: 3, rarity: 'common' }] },
+        { name: 'Route 30', encounters: [{ pokemon: 'ledyba', level: 4, rarity: 'common' }, { pokemon: 'caterpie', level: 4, rarity: 'common' }] },
+        { name: 'Route 31', encounters: [{ pokemon: 'bellsprout', level: 5, rarity: 'common' }, { pokemon: 'gastly', level: 5, rarity: 'uncommon' }] },
+        { name: 'Sprout Tower', encounters: [{ pokemon: 'rattata', level: 6, rarity: 'common' }, { pokemon: 'gastly', level: 6, rarity: 'uncommon' }] }
       ],
       bosses: [
         {
@@ -377,7 +464,20 @@ class PokemonService {
 
   getLocationsByGame(game: string): string[] {
     const gameData = this.getGameData(game);
+    return gameData ? gameData.locations.map(loc => loc.name) : [];
+  }
+
+  getGameLocations(game: string): GameLocation[] {
+    const gameData = this.getGameData(game);
     return gameData ? gameData.locations : [];
+  }
+
+  getLocationEncounters(game: string, location: string): LocationEncounter[] {
+    const gameData = this.getGameData(game);
+    if (!gameData) return [];
+    
+    const locationData = gameData.locations.find(loc => loc.name === location);
+    return locationData ? locationData.encounters : [];
   }
 
   getBossesByGame(game: string): any[] {
